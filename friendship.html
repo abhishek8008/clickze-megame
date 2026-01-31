@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Best Friend Forever 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffc0e3 25%, #ff9ed8 50%, #ffc0e3 75%, #ffeef8 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: #ff1493;
+            text-shadow: 4px 4px 8px rgba(255, 105, 180, 0.5),
+                         -2px -2px 6px rgba(255, 255, 255, 0.8);
+            margin-bottom: 30px;
+            animation: bounce 2s ease-in-out infinite;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        .subtitle {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            color: #ff69b4;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.7);
+            font-style: italic;
+        }
+
+        .magic-button {
+            background: linear-gradient(135deg, #ff1493, #ff69b4, #ffb6c1);
+            border: none;
+            color: white;
+            padding: 20px 40px;
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4),
+                        0 5px 15px rgba(255, 105, 180, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .magic-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .magic-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .magic-button:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.6),
+                        0 8px 20px rgba(255, 105, 180, 0.5);
+        }
+
+        .magic-button:active {
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .magic-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .message {
+            margin-top: 40px;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            color: #ff1493;
+            font-weight: bold;
+            text-shadow: 3px 3px 6px rgba(255, 255, 255, 0.8);
+            opacity: 0;
+            transform: scale(0) rotate(-10deg);
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            background: rgba(255, 255, 255, 0.4);
+            padding: 30px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 3px solid rgba(255, 105, 180, 0.3);
+        }
+
+        .message.show {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            color: #ff69b4;
+            animation: float 4s ease-in-out infinite;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+            }
+
+            .magic-button {
+                padding: 15px 30px;
+            }
+
+            .message {
+                padding: 20px;
+            }
+        }
+
+        .emoji-rain {
+            position: absolute;
+            font-size: 25px;
+            animation: fall 5s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>👑 Hey Bestie! 👑</h1>
+        <p class="subtitle">✨ Click the magic button for a special message ✨</p>
+        
+        <button class="magic-button" onclick="showMessage()">
+            <span>💕 Click Me! 💕</span>
+        </button>
+        
+        <div class="message" id="message"></div>
+    </div>
+
+    <script>
+        const compliments = [
+            "You are officially the queen of chaos and cuteness! 👑✨",
+            "Alert! You're dangerously amazing and adorably weird! 🚨💖",
+            "Breaking news: You're 100% fabulous and 200% hilarious! 📰😂",
+            "You're like a unicorn... rare, magical, and possibly imaginary! 🦄✨",
+            "Warning: Being this awesome should be illegal! 🚨💕",
+            "You're the perfect mix of crazy and adorable! 🎪💗",
+            "Certified: Best friend in the entire universe! 🌟🌎",
+            "You're the sparkle in my day and the chaos in my calm! ✨🎉",
+            "Official diagnosis: Too cute to handle! 💕🏥",
+            "You're proof that angels can be total goofballs! 👼😜"
+        ];
+
+        let lastCompliment = -1;
+
+        function showMessage() {
+            const messageDiv = document.getElementById('message');
+            
+            // Get a random compliment different from the last one
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * compliments.length);
+            } while (randomIndex === lastCompliment && compliments.length > 1);
+            
+            lastCompliment = randomIndex;
+            
+            messageDiv.textContent = compliments[randomIndex];
+            messageDiv.classList.add('show');
+            
+            // Create explosion of hearts and emojis
+            createHeartExplosion();
+            createEmojiRain();
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                messageDiv.classList.remove('show');
+            }, 5000);
+        }
+
+        function createHeartExplosion() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.textContent = ['💖', '💕', '💗', '💓', '💝'][Math.floor(Math.random() * 5)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 4500);
+                }, i * 100);
+            }
+        }
+
+        function createEmojiRain() {
+            const emojis = ['⭐', '✨', '🌟', '💫', '🎀', '🌸', '🦋', '🌈'];
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const emoji = document.createElement('div');
+                    emoji.className = 'emoji-rain';
+                    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    emoji.style.left = Math.random() * 100 + '%';
+                    emoji.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    emoji.style.animationDelay = Math.random() + 's';
+                    document.body.appendChild(emoji);
+                    
+                    setTimeout(() => emoji.remove(), 5500);
+                }, i * 150);
+            }
+        }
+
+        // Create continuous floating hearts
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = ['💖', '💕', '💗', '💓'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 7000);
+        }
+
+        // Create sparkles
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 3000);
+        }
+
+        // Continuous animations
+        setInterval(createFloatingHeart, 1500);
+        setInterval(createSparkle, 500);
+    </script>
+</body>
+</html>
